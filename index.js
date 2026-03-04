@@ -1,5 +1,12 @@
-const myLibrary = [];
+let myLibrary = [];
 const book_container = document.querySelector(".book-container");
+const add_button = document.querySelector(".add-button");
+const name_input = document.querySelector("input#name");
+const author_input = document.querySelector("input#author");
+const read_input = document.querySelector("input#read");
+const not_read_input = document.querySelector("input#not-read");
+const dialog = document.querySelector("#my-dialog");
+const show_dialog_button = document.querySelector(".show-dialog");
 
 function Book(name, author, read){
     this.id = crypto.randomUUID();
@@ -9,13 +16,21 @@ function Book(name, author, read){
 }
 
 function addBookToLibrary(name, author, read){
-    myLibrary.push(new Book(name, author, read));
+    if(read){
+        myLibrary.push(new Book(name, author, read));
+    }
+    else{
+        myLibrary.unshift(new Book(name, author, read));
+    }
 }  
 
 function displayBooks(){
+    book_container.innerHTML = "";
     for (const book of myLibrary) {
         const div = document.createElement("div");
         div.classList.add("book");
+        if(book.read) div.classList.add("read");
+        div.setAttribute("id", book.id);
         const left = document.createElement("div");
         const right = document.createElement("div");
         left.classList.add("left");
@@ -26,10 +41,14 @@ function displayBooks(){
         p.innerText = book.author;
         const button_delete = document.createElement("button");
         const button_read = document.createElement("button");
-        button_delete.classList.add("button");
-        button_read.classList.add("button");
+        button_delete.classList.add("delete-button");
+        button_read.classList.add("read-button");
         button_delete.innerText = "Delete"
-        button_read.innerText = "Read"
+        button_read.innerText = "Finish"
+        if(book.read){
+            div.classList.add("read")
+            button_read.disabled = true;
+        };
 
         left.appendChild(h2);
         left.appendChild(p);
@@ -42,7 +61,33 @@ function displayBooks(){
     }
 }
 
-addBookToLibrary("Book1", "test", false);
-addBookToLibrary("Book2", "test", false);
+add_button.addEventListener("click", (e) => {
+    if(name_input.validity.valid && author_input.validity.valid && read_input.validity.valid){
+        addBookToLibrary(name_input.value, author_input.value, read_input.checked);
+        displayBooks();
+        name_input.value = "";
+        author_input.value = "";
+        read_input.checked = false;
+        not_read_input.checked = false;
+        dialog.close();
+    }
+    e.preventDefault();
+});
+
+book_container.addEventListener("click", (e) => {
+    if(e.target.classList.contains("delete-button")){
+        myLibrary = myLibrary.filter(book => book.id !== e.target.parentElement.parentElement.getAttribute("id"));
+        
+    }
+    else if(e.target.classList.contains("read-button")){
+        let index = myLibrary.findIndex(book => book.id === e.target.parentElement.parentElement.getAttribute("id"))
+        myLibrary[index].read = true;
+    }
+    displayBooks();
+});
+
+show_dialog_button.addEventListener("click",(e) => {
+    dialog.showModal();
+});
 
 displayBooks();

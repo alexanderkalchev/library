@@ -10,6 +10,31 @@
   <body>
     <main>
       <h1>Library</h1>
+      <button class="show-dialog">Add a book</button>
+      <dialog id="my-dialog">
+        <form action="#">
+          <div class="name">
+            <label for="name" autofocus>Book name</label>
+            <input type="text" id="name" required />
+          </div>
+          <div class="author">
+            <label for="author">Author name</label>
+            <input type="text" id="author" required />
+          </div>
+          <fieldset class="read">
+            <legend>Have you read the book</legend>
+            <div>
+              <input type="radio" id="read" name="read" required />
+              <label for="read">Read</label>
+            </div>
+            <div>
+              <input type="radio" id="not-read" name="read" />
+              <label for="not-read">Have not read</label>
+            </div>
+          </fieldset>
+          <button class="add-button">Add book</button>
+        </form>
+      </dialog>
       <div class="book-container"></div>
     </main>
   </body>

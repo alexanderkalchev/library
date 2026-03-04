@@ -18,13 +18,16 @@ main{
 }
 
 main h1{
-    margin-bottom:24px;
+    margin:24px 0px;
 }
 
 .book-container{
+    margin-top:24px;
     display: flex;
     flex-direction: column;
     gap:10px;
+    overflow-y:auto;
+    height:600px;
 }
 
 .book{
@@ -35,15 +38,24 @@ main h1{
     align-items:center; 
     padding:8px 32px;
     border-radius:12px;
+    border-left:12px solid red;
 }
 
-.book .button{
+.book.read{
+    border-left:12px solid green;
+}
+
+button{
     border:none;
-    background-color:rgb(255, 72, 72);
+    background-color:rgb(38, 171, 38);
     font-size:1.2rem;
     padding:6px 22px;
     border-radius: 8px;
     margin-right: 8px;
+}
+
+button.delete-button{
+    background-color:rgb(255, 72, 72);
 }
 
 .book h2{
@@ -53,4 +65,38 @@ main h1{
 
 .book p{
     font-size:1rem;
+}
+
+dialog{
+    width:100vw;
+    height:100vh;
+    background-color:rgba(0,0,0,0);
+    border:none;
+    margin-left:20px;
+}
+
+dialog form{
+    width:400px;
+    background-color:bisque;
+    margin:200px auto;
+    border-radius:12px;
+    border:1px solid black;
+    padding:12px 24px;
+    display:flex;
+    flex-direction: column;
+    gap:12px;
+}
+
+dialog form input:not(input[type="radio"]){
+    width:100%;
+    height:24px;
+    background-color:rgb(255, 251, 243);
+    border:none;
+    border-radius:12px;
+    padding:6px 12px;
+    font-size:1rem;
+}
+
+dialog form fieldset{
+    border:none;
 }
