@@ -43,8 +43,8 @@ function displayBooks(){
         const button_read = document.createElement("button");
         button_delete.classList.add("delete-button");
         button_read.classList.add("read-button");
-        button_delete.innerText = "Delete"
-        button_read.innerText = "Finish"
+        button_delete.innerText = "Delete";
+        button_read.innerText = "Read";
         if(book.read){
             div.classList.add("read")
             button_read.disabled = true;
@@ -82,6 +82,7 @@ book_container.addEventListener("click", (e) => {
     else if(e.target.classList.contains("read-button")){
         let index = myLibrary.findIndex(book => book.id === e.target.parentElement.parentElement.getAttribute("id"))
         myLibrary[index].read = true;
+        console.log(e.target);
     }
     displayBooks();
 });
@@ -89,5 +90,18 @@ book_container.addEventListener("click", (e) => {
 show_dialog_button.addEventListener("click",(e) => {
     dialog.showModal();
 });
+
+
+//Sample books
+addBookToLibrary("The Hobbit", "J.R.R. Tolkien", true);
+addBookToLibrary("1984", "George Orwell", true);
+addBookToLibrary("The Great Gatsby", "F. Scott Fitzgerald", false);
+addBookToLibrary("Atomic Habits", "James Clear", true);
+addBookToLibrary("Dune", "Frank Herbert", false);
+addBookToLibrary("To Kill a Mockingbird", "Harper Lee", true);
+addBookToLibrary("The Silent Patient", "Alex Michaelides", false);
+addBookToLibrary("Project Hail Mary", "Andy Weir", true);
+addBookToLibrary("Circe", "Madeline Miller", false);
+addBookToLibrary("Brave New World", "Aldous Huxley", false);
 
 displayBooks();
