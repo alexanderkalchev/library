@@ -8,11 +8,20 @@ const not_read_input = document.querySelector("input#not-read");
 const dialog = document.querySelector("#my-dialog");
 const show_dialog_button = document.querySelector(".show-dialog");
 
-function Book(name, author, read){
-    this.id = crypto.randomUUID();
-    this.name = name;
-    this.author = author;
-    this.read = read;
+// function Book(name, author, read){
+//     this.id = crypto.randomUUID();
+//     this.name = name;
+//     this.author = author;
+//     this.read = read;
+// }
+
+class Book{
+    constructor(name, author, read){
+        this.name = name;
+        this.author = author;
+        this.read = read;
+        this.id = crypto.randomUUID();
+    }
 }
 
 function addBookToLibrary(name, author, read){
@@ -62,6 +71,7 @@ function displayBooks(){
 }
 
 add_button.addEventListener("click", (e) => {
+    author_input.setCustomValidity("");
     if(name_input.validity.valid && author_input.validity.valid && read_input.validity.valid){
         addBookToLibrary(name_input.value, author_input.value, read_input.checked);
         displayBooks();
@@ -71,6 +81,10 @@ add_button.addEventListener("click", (e) => {
         not_read_input.checked = false;
         dialog.close();
     }
+    else if(author_input.validity.valueMissing){
+        author_input.setCustomValidity("The author name must be filled!");
+    }
+    author_input.reportValidity();
     e.preventDefault();
 });
 
